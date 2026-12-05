@@ -1,0 +1,25 @@
+
+# MATLAB
+*.asv
+*.m~
+*.mat
+slprj/
+codegen/
+*.mex*
+*.slxc
+
+# Dataset
+data/PlantVillage/
+data/plantvillage/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/
