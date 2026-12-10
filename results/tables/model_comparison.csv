@@ -1,0 +1,4 @@
+Model,Accuracy_Percent,MacroF1_Percent
+SVM,96.28,93.965371308362
+KNN,92.79,87.837626479213
+Random Forest,95.35,93.0239321476683

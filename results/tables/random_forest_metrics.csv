@@ -1,0 +1,4 @@
+Class,Precision,Recall,F1Score
+Potato___Early_blight,0.960591133004926,0.975,0.967741935483871
+Potato___Late_blight,0.945544554455445,0.955,0.950248756218905
+Potato___healthy,0.96,0.8,0.872727272727273
