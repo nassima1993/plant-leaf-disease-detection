@@ -36,7 +36,7 @@ The main objectives are:
 - Select the best-performing classification model.
 - Develop a Simulink model representing the detection process.
 
-## 4. Dataset
+## 3. Dataset
 
 The project uses a filtered subset of the PlantVillage dataset containing potato leaf images.
 
@@ -60,7 +60,7 @@ Dataset characteristics:
 
 The original dataset is not included in this repository because of its size. It must be downloaded separately and organized according to the project scripts.
 
-## 5. Proposed Methodology
+The original dataset is not included in this repository. Users must download it separately and organize the images according to the project scripts.
 
 The proposed processing pipeline consists of the following stages.
 
@@ -254,8 +254,7 @@ plant-leaf-disease-detection/
 ├── predictPotatoIndex.m
 ├── showDisease.m
 ├── README.md
-├── .gitignore
-└── LICENSE
+└── .gitignore
 ```
 
 ## 9. Tools and Technologies
