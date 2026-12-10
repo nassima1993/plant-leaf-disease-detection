@@ -1,169 +1,306 @@
-# Plant Leaf Disease Detection
+# Potato Leaf Disease Detection
 
-**Color and Texture Feature Extraction for Plant Leaf Disease Detection**
+**Detection of Potato Leaf Diseases Using Color and Texture Feature Extraction**
 
 ## 1. Project Overview
 
-This project focuses on the detection of plant leaf diseases through digital image processing and feature extraction techniques.
+This project focuses on the detection and classification of potato leaf diseases using digital image processing, color feature extraction, texture analysis, and machine learning techniques.
 
-The proposed approach analyzes leaf images using two main types of characteristics:
+The proposed approach combines HSV color descriptors and Gray-Level Co-occurrence Matrix (GLCM) texture features to classify potato leaf images into three categories:
 
-- **Color features:** analysis of RGB and HSV color spaces and color histograms.
-- **Texture features:** analysis of surface patterns using Gray-Level Co-occurrence Matrix (GLCM) and statistical texture descriptors.
+- **Potato Early Blight**
+- **Potato Late Blight**
+- **Potato Healthy**
 
-The project is developed as part of the *FPGA, VHDL and Digital Signal Processing* module in the Master's programme in Computer Engineering and Embedded Systems (IISE).
+The project is developed as part of the FPGA, VHDL and Digital Signal Processing module within the Master's programme in Computer Engineering and Embedded Systems (IISE).
 
 ## 2. Problem Statement
 
-Plant diseases can affect agricultural production and plant health. Visual inspection is one way to identify symptoms, but manual diagnosis can be difficult and time-consuming.
+Potato diseases can significantly affect agricultural production and plant health. Early identification of symptoms is important for reducing crop losses.
 
-This project aims to develop a digital image processing system capable of extracting relevant color and texture information from plant leaf images to distinguish healthy leaves from diseased leaves.
+Manual visual inspection can be difficult and time-consuming. This project aims to develop an image-based classification system that extracts relevant color and texture information from potato leaf images to distinguish healthy leaves from diseased ones.
 
 ## 3. Project Objectives
 
 The main objectives are:
 
-- Acquire and analyze real images of plant leaves.
-- Study the characteristics of the input image data.
-- Apply image preprocessing and digital filtering techniques.
-- Extract relevant color features.
-- Extract texture features using GLCM.
-- Develop a detection method based on the extracted features.
-- Model the complete processing chain using MATLAB and Simulink.
-- Compare MATLAB and Simulink simulation results.
-- Study the effects of numerical quantization on processing accuracy.
-- Evaluate the possibility of future hardware implementation.
+- Analyze potato leaf images from the PlantVillage dataset.
+- Study image quality and image dimensions.
+- Convert RGB images into the HSV color space.
+- Extract statistical color features.
+- Extract texture descriptors using GLCM.
+- Combine color and texture features into a unified feature vector.
+- Train machine learning classification models.
+- Compare SVM, KNN and Random Forest algorithms.
+- Evaluate classification performance using Accuracy and Macro-F1.
+- Select the best-performing classification model.
+- Develop a Simulink model representing the detection process.
 
 ## 4. Dataset
 
-The project uses the PlantVillage dataset, which contains images of healthy and diseased plant leaves.
+The project uses a filtered subset of the PlantVillage dataset containing potato leaf images.
 
-**Dataset source:**
+**Dataset source:** [PlantVillage Dataset – Kaggle](https://www.kaggle.com/datasets/mohitsingh1804/plantvillage)
 
-[PlantVillage – Plant Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/emmarex/plantdisease)
+### Dataset Distribution
 
-The dataset will be used for image acquisition, preprocessing, feature extraction and evaluation.
+| Class | Number of Images |
+|---|---:|
+| Potato Early Blight | 1,000 |
+| Potato Late Blight | 1,000 |
+| Potato Healthy | 152 |
+| **Total** | **2,152** |
 
-The original dataset is not included in this repository because of its size. Instructions for downloading and organizing the data will be provided in the `data/` directory.
+Dataset characteristics:
+
+- Total images: 2,152.
+- Image dimensions: 256 × 256 pixels.
+- Number of classes: 3.
+- The dataset is imbalanced, particularly the healthy class.
+
+The original dataset is not included in this repository because of its size. It must be downloaded separately and organized according to the project scripts.
 
 ## 5. Proposed Methodology
 
-The processing chain is organized into the following stages:
+The proposed processing pipeline consists of the following stages.
 
-### 5.1 Image Acquisition
+### 5.1 Image Analysis and Preprocessing
 
-Load plant leaf images from the PlantVillage dataset.
+The dataset is analyzed to understand its characteristics.
 
-### 5.2 Image Preprocessing
+The preprocessing stage includes:
 
-Prepare the input images through operations such as:
-
-- Image resizing.
+- Image quality assessment.
+- Image dimension analysis.
 - Color space conversion.
-- Noise reduction.
-- Image filtering.
+- Preparation of images for feature extraction.
 
-### 5.3 Color Feature Extraction
+### 5.2 HSV Color Feature Extraction
 
-Analyze color information using:
+The RGB images are converted into the HSV color space to analyze color information.
 
-- RGB color components.
-- HSV color space.
-- Color histograms.
-- Statistical color descriptors.
+Six statistical features are extracted:
 
-### 5.4 Texture Feature Extraction
+- Mean_H
+- Mean_S
+- Mean_V
+- Std_H
+- Std_S
+- Std_V
 
-Analyze leaf surface patterns using GLCM.
+These features describe the average color information and its variation across the image.
 
-The extracted texture descriptors may include:
+### 5.3 Texture Feature Extraction Using GLCM
 
-- Contrast.
-- Correlation.
-- Energy.
-- Homogeneity.
+Texture information is extracted using the Gray-Level Co-occurrence Matrix (GLCM).
 
-### 5.5 Disease Detection
+Four texture descriptors are calculated:
 
-Combine the extracted features to distinguish healthy leaves from diseased leaves using an appropriate detection or classification method.
+- **Contrast:** measures local intensity variation.
+- **Correlation:** measures the relationship between neighboring pixel intensities.
+- **Energy:** measures textural uniformity.
+- **Homogeneity:** measures the closeness of elements in the GLCM to its diagonal.
 
-### 5.6 MATLAB and Simulink Modeling
+### 5.4 Feature Fusion
 
-Develop the processing algorithm in MATLAB and represent the processing chain in Simulink.
+The six HSV color features and four GLCM texture features are combined into a single feature vector.
 
-Compare the results obtained from both environments.
+Each image is represented by **10 numerical features**:
 
-### 5.7 Quantization Analysis
+- 6 color features.
+- 4 texture features.
 
-Study the influence of numerical precision and quantization on the extracted features and detection results.
+### 5.5 Dataset Splitting
 
-### 5.8 Hardware Implementation
+The dataset is divided into training and testing subsets using a stratified 80/20 split.
 
-Physical implementation on FPGA or another processor is optional and depends on hardware availability.
+| Subset | Number of Images |
+|---|---:|
+| Training | 1,722 |
+| Testing | 430 |
+| **Total** | **2,152** |
 
-The main project validation will be performed through MATLAB and Simulink simulations.
+The stratified strategy preserves the class distribution in both subsets.
 
-## 6. Tools and Technologies
+### 5.6 Machine Learning Classification
 
-| Tool / Technology | Purpose |
-|---|---|
-| MATLAB | Image processing and algorithm development |
-| Simulink | Processing chain modeling and simulation |
-| PlantVillage | Image dataset |
-| Git | Version control |
-| GitHub | Source code and project documentation |
-| FPGA / VHDL | Optional hardware implementation |
+Three classification algorithms are implemented and evaluated:
 
-## 7. Project Structure
+- **Support Vector Machine (SVM):** using an RBF kernel and ECOC classification.
+- **K-Nearest Neighbors (KNN):** using k = 5.
+- **Random Forest:** using 100 trees.
+
+The classifiers are evaluated using Accuracy and Macro-F1 score.
+
+## 6. Experimental Results
+
+The experimental results obtained from the testing dataset are presented below.
+
+### 6.1 Model Comparison
+
+| Classifier | Accuracy | Macro-F1 |
+|---|---:|---:|
+| SVM (RBF) | **96.28%** | **93.97%** |
+| KNN (k = 5) | 92.79% | 87.84% |
+| Random Forest | 95.35% | 93.02% |
+
+### 6.2 Selected Model
+
+The SVM classifier achieves the best overall performance among the three evaluated algorithms.
+
+- Accuracy: **96.28%**
+- Macro-F1: **93.97%**
+
+Therefore, SVM is selected as the final classification model.
+
+### 6.3 Results Visualization
+
+The repository includes visualizations of:
+
+- Dataset class distribution.
+- Model accuracy comparison.
+- Model Macro-F1 comparison.
+- Confusion matrices for the evaluated classifiers.
+
+These results are available in the `results/figures/` and `results/tables/` directories.
+
+## 7. MATLAB and Simulink Implementation
+
+The project is implemented using MATLAB and Simulink.
+
+### 7.1 MATLAB Implementation
+
+The MATLAB scripts cover the complete processing workflow:
+
+- Dataset analysis.
+- Image quality assessment.
+- Image dimension analysis.
+- Color space conversion.
+- HSV color feature extraction.
+- GLCM texture feature extraction.
+- Feature fusion.
+- Dataset splitting.
+- SVM classification.
+- KNN classification.
+- Random Forest classification.
+- Model comparison and visualization.
+
+### 7.2 Simulink Modeling
+
+The repository includes the Simulink model:
+
+`simulink/potato_disease_detection.slx`
+
+It represents the image-processing and classification pipeline.
+
+### 7.3 Prediction Functions
+
+Two MATLAB functions support the prediction process:
+
+- `predictPotatoIndex.m`: loads the trained SVM model and returns the predicted class index.
+- `showDisease.m`: displays the corresponding potato leaf disease category.
+
+The classification categories are:
+
+1. Potato Early Blight.
+2. Potato Late Blight.
+3. Potato Healthy.
+
+**Note:** The project focuses on MATLAB implementation and software modeling and simulation. No physical FPGA implementation is claimed.
+
+## 8. Repository Structure
 
 ```text
 plant-leaf-disease-detection/
 │
 ├── data/
-│   └── README.md
-│
-├── src/
-│   └── matlab/
-│
-├── simulink/
-│
-├── results/
-│   ├── figures/
-│   └── tables/
-│
-├── report/
 │
 ├── docs/
 │
+├── report/
+│
+├── results/
+│   ├── figures/
+│   │   ├── dataset_distribution.png
+│   │   ├── model_accuracy_comparison.png
+│   │   └── model_macro_f1_comparison.png
+│   │
+│   ├── models/
+│   │   ├── svm_model.mat
+│   │   ├── knn_model.mat
+│   │   └── random_forest_model.mat
+│   │
+│   └── tables/
+│
+├── simulink/
+│   └── potato_disease_detection.slx
+│
+├── src/
+│   └── matlab/
+│       ├── dataset_analysis_01.m
+│       ├── image_quality_02.m
+│       ├── visualization_03.m
+│       ├── image_dimensions_04.m
+│       ├── color_conversion_05.m
+│       ├── color_features_06.m
+│       ├── texture_features_07.m
+│       ├── feature_fusion_08.m
+│       ├── dataset_split_09.m
+│       ├── svm_classification_10.m
+│       ├── knn_classification_11.m
+│       ├── random_forest_12.m
+│       └── model_comparison_13.m
+│
+├── predictPotatoIndex.m
+├── showDisease.m
 ├── README.md
 ├── .gitignore
 └── LICENSE
 ```
 
-## 8. Expected Results
+## 9. Tools and Technologies
 
-The expected outputs include:
+| Tool / Technology | Purpose |
+|---|---|
+| MATLAB | Image processing and algorithm development |
+| Simulink | System modeling and simulation |
+| Image Processing Toolbox | Image analysis and feature extraction |
+| Statistics and Machine Learning Toolbox | Machine learning classification |
+| PlantVillage | Image dataset |
+| Git | Version control |
+| GitHub | Source code management and documentation |
 
-- Visualization of original and processed leaf images.
-- Color histograms and image analysis results.
-- Extracted color and texture descriptors.
-- Healthy and diseased leaf detection results.
-- MATLAB and Simulink simulation comparisons.
-- Quantization analysis.
-- A scientific report presenting the methodology and experimental results.
+## 10. Project Status
 
-## 9. Project Status
+**Current status: MATLAB implementation and experimental evaluation completed; Simulink model included.**
 
-**Current status:** Initial project setup.
+The repository contains:
 
-The repository structure and version control workflow have been initialized.
+- MATLAB source code.
+- Extracted color and texture features.
+- Training and testing datasets.
+- Trained classification models.
+- Experimental results and visualizations.
+- Simulink model.
+- Prediction helper functions.
 
-The implementation and experimental validation will be carried out progressively.
+The SVM classifier achieved the best performance among the evaluated models, with an accuracy of 96.28% and a Macro-F1 score of 93.97%.
 
-## 10. Academic Context
+## 11. Academic Context
 
-**Module:** FPGA, VHDL and Digital Signal Processing  
-**Programme:** Master II – Computer Engineering and Embedded Systems (IISE)  
+**University:** Université Ibn Zohr
+
+**Institution:** Faculté des Sciences à Agadir – Centre d'Excellence IT
+
+**Programme:** Master d'Excellence – Ingénierie Informatique et Systèmes Embarqués (IISE)
+
+**Module:** FPGA, VHDL and Digital Signal Processing
+
 **Academic Year:** 2026–2027
 
-**Project Topic:** Plant Leaf Disease Detection through Color and Texture Feature Extraction.
+**Project Team:**
+- Elmir Nassima
+- Harrat Abderrahim
+- Elmenani Yassine
+
+**Supervisor:** Pr. A. El Farnane
