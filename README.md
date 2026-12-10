@@ -294,12 +294,3 @@ The SVM classifier achieved the best performance among the evaluated models, wit
 **Programme:** Master d'Excellence – Ingénierie Informatique et Systèmes Embarqués (IISE)
 
 **Module:** FPGA, VHDL and Digital Signal Processing
-
-**Academic Year:** 2026–2027
-
-**Project Team:**
-- Elmir Nassima
-- Harrat Abderrahim
-- Elmenani Yassine
-
-**Supervisor:** Pr. A. El Farnane
